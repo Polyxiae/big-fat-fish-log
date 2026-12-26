@@ -1,21 +1,15 @@
 # big-fat-fish-log
 
-Public progress log & small projects by Big Fat Fish.
+Public progress log and small projects.
 
-Building in public — small steps, visible over time. This repo holds experiments, vibe-coding projects, and works in progress.
-
-## What's here
+## Contents
 
 - Small projects and experiments
-- Notes from learning to build with AI
-- Progress updates, however small
+- Notes from learning to build software
+- Periodic progress updates
 
 ## Progress log
 
-| Date | What I worked on | Status |
+| Date | Item | Notes |
 | --- | --- | --- |
-| 2026-12-26 | Created this repo and first README | Done |
-
-## Note
-
-Nothing here has to be perfect. Showing up is the point.
+| 2026-12-26 | Repository initialized | Added README and .gitignore |
