@@ -1,0 +1,676 @@
+.rheostat {
+  --track-pad: 26px;
+  --rail-y: 74%;
+  --pusher-size: 100px;
+  --pusher-pad: 74px;
+  --pusher-pad-right: 28px;
+
+  position: relative;
+  width: min(680px, 100%);
+  padding: 12px 22px 11px;
+  border-radius: 26px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rheostat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  padding: 0 4px;
+}
+
+.rheostat__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.rheostat__readout {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rheostat__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transition: background 0.2s linear, box-shadow 0.2s linear;
+}
+
+.rheostat__stage-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--text-strong);
+  text-shadow: 0 0 18px var(--accent-mid);
+}
+
+.rheostat__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent-ink);
+}
+
+.rheostat__value-unit {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+}
+
+.rheostat__value-num {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rheostat__track {
+  position: relative;
+  height: 148px;
+  margin: 6px 0 0;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.rheostat.is-dragging .rheostat__track {
+  cursor: grabbing;
+}
+
+.rheostat__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--rail-y);
+  height: 62px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--rail-bg);
+  box-shadow: var(--rail-shadow);
+  transition: box-shadow 0.25s ease;
+}
+
+.rheostat__track:focus-visible .rheostat__rail {
+  box-shadow: var(--rail-shadow), 0 0 0 2px var(--accent-mid);
+}
+
+/* 电阻丝线圈纹理 */
+.rheostat__coil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 46px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--coil-line) 0 1px,
+    transparent 1px 7px
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 34%,
+    #000 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 66%, transparent 100%);
+}
+
+.rheostat__inner {
+  position: absolute;
+  inset: 0 var(--track-pad);
+}
+
+.rheostat__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent-rgb), 0) 0%,
+    var(--accent-soft) 55%,
+    var(--accent-mid) 100%
+  );
+}
+
+.rheostat__fill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0) 0%, var(--accent-strong) 100%);
+  box-shadow: 0 0 14px var(--accent-mid);
+}
+
+/* 31 个刻度：普通刻度短而淡，落在六个档位上的刻度更高并带各自的主色 */
+.rheostat__tick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+  background: var(--tick);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    height 0.25s ease,
+    width 0.25s ease;
+}
+
+.rheostat__tick.is-stage {
+  height: 22px;
+  background: var(--tick-stage, var(--tick));
+}
+
+.rheostat__tick.is-active {
+  width: 3px;
+  height: 38px;
+  margin-left: -1.5px;
+  background: var(--accent);
+  box-shadow:
+    0 0 14px var(--accent-mid),
+    0 0 3px var(--accent);
+}
+
+/* 两端接线柱 */
+.rheostat__terminal {
+  position: absolute;
+  top: var(--rail-y);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 28%, #eef2fb 0%, #969fb4 52%, #464d5f 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 3px var(--terminal-ring);
+  pointer-events: none;
+}
+
+.rheostat__terminal--start {
+  left: 9px;
+}
+
+.rheostat__terminal--end {
+  left: calc(100% - 9px);
+}
+
+.rheostat__knob-layer {
+  position: absolute;
+  inset: 0 var(--track-pad);
+  pointer-events: none;
+}
+
+.rheostat__knob {
+  position: absolute;
+  top: var(--rail-y);
+  width: 34px;
+  height: 86px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease;
+  will-change: left;
+}
+
+.knob__halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 104px;
+  height: 138px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-mid) 0%, rgba(var(--accent-rgb), 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.knob__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--knob-body);
+  box-shadow: var(--knob-shadow);
+}
+
+.knob__grip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  opacity: 0.8;
+  background: var(--knob-grip);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.rheostat.is-dragging .rheostat__knob {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.rheostat__labels {
+  position: relative;
+  height: 20px;
+  margin-top: 5px;
+}
+
+.rheostat__labels-inner {
+  position: absolute;
+  inset: 0 var(--track-pad);
+}
+
+.rheostat__label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--text-mute);
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease;
+}
+
+.rheostat__label-short {
+  display: none;
+}
+
+.rheostat__label.is-active {
+  font-weight: 700;
+  color: var(--accent-ink);
+  text-shadow: 0 0 16px var(--accent-mid);
+}
+
+/* ============================================================
+   推动滑杆的大肥鱼贴图：跟着旋钮走，像在卖力把滑杆往前推
+   -13 及以下 → 压力一只蓝色大肥鱼？
+   +13 及以上 → 最强！
+   其余      → 实测启动！
+   ============================================================ */
+.rheostat__pusher {
+  position: absolute;
+  top: var(--rail-y);
+  width: var(--pusher-size);
+  height: var(--pusher-size);
+  transform: translate(-72%, -112%) rotate(-7deg);
+  transform-origin: 74% 92%;
+  z-index: 3;
+  pointer-events: none;
+  animation: pusher-arrive 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.pusher__img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  animation: pusher-push 1.5s ease-in-out infinite;
+}
+
+.pusher__glow {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 116%;
+  height: 116%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(120, 225, 235, 0.34) 0%,
+    rgba(120, 225, 235, 0) 72%
+  );
+  filter: blur(8px);
+  z-index: 1;
+}
+
+/* 推动时身后的速度线 */
+.pusher__streaks {
+  position: absolute;
+  left: -30%;
+  top: 32%;
+  width: 42%;
+  height: 44%;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(var(--accent-rgb), 0.55) 0 2px,
+    transparent 2px 10px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%, transparent 100%);
+  opacity: 0.55;
+  animation: pusher-streaks 1.2s ease-in-out infinite;
+}
+
+/* 被压力压垮：发抖 + 冷蓝压迫感 */
+.pusher--pressure .pusher__img {
+  animation: pusher-strain 0.22s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(20, 50, 120, 0.75))
+    drop-shadow(0 0 10px rgba(120, 175, 255, 0.5));
+}
+
+.pusher--pressure .pusher__glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(110, 160, 255, 0.48) 0%,
+    rgba(90, 130, 220, 0) 72%
+  );
+  animation: pusher-glow-pulse 0.9s ease-in-out infinite;
+}
+
+.pusher--pressure .pusher__streaks {
+  opacity: 0.9;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(160, 200, 255, 0.7) 0 2px,
+    transparent 2px 8px
+  );
+}
+
+/* 最强形态：金光爆发 + 得意弹跳 */
+.pusher--strongest .pusher__img {
+  animation: pusher-triumph 0.85s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 16px rgba(255, 200, 90, 0.85));
+}
+
+.pusher--strongest .pusher__glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 218, 128, 0.7) 0%,
+    rgba(255, 180, 70, 0.18) 52%,
+    rgba(255, 180, 70, 0) 78%
+  );
+  filter: blur(10px);
+  animation: pusher-glow-pulse 1.2s ease-in-out infinite;
+}
+
+.pusher--strongest .pusher__streaks {
+  opacity: 0.85;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 218, 130, 0.85) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+.rheostat.is-dragging .pusher__img {
+  animation-duration: 0.55s;
+}
+
+@keyframes pusher-arrive {
+  from { opacity: 0; scale: 0.72; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes pusher-push {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  45% { transform: translate(4px, -2px) rotate(2.5deg); }
+  65% { transform: translate(2px, 1px) rotate(-1deg); }
+}
+
+@keyframes pusher-strain {
+  0%, 100% { transform: translate(-1px, 1px) rotate(-2deg); }
+  25% { transform: translate(2px, -1px) rotate(1.5deg); }
+  50% { transform: translate(-2px, 0) rotate(-1.5deg); }
+  75% { transform: translate(1px, 2px) rotate(2deg); }
+}
+
+@keyframes pusher-triumph {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(3px, -7px) scale(1.06) rotate(3deg); }
+  70% { transform: translate(1px, 0) scale(0.98) rotate(-1deg); }
+}
+
+@keyframes pusher-glow-pulse {
+  0%, 100% { opacity: 0.75; scale: 0.95; }
+  50% { opacity: 1; scale: 1.12; }
+}
+
+@keyframes pusher-streaks {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rheostat__pusher,
+  .pusher__img,
+  .pusher__glow,
+  .pusher__streaks {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .rheostat {
+    --track-pad: 18px;
+    --rail-y: 73%;
+    --pusher-size: 72px;
+    --pusher-pad: 52px;
+    --pusher-pad-right: 20px;
+    padding: 10px 12px 10px;
+    border-radius: 22px;
+  }
+
+  .rheostat__head {
+    gap: 8px;
+    padding: 0 2px;
+  }
+
+  .rheostat__title {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .rheostat__readout {
+    gap: 7px;
+  }
+
+  .rheostat__stage-name {
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .rheostat__value {
+    height: 22px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+
+  .rheostat__value-unit {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .rheostat__value-num {
+    font-size: 13px;
+  }
+
+  .rheostat__track {
+    height: 130px;
+  }
+
+  .rheostat__rail {
+    height: 56px;
+    border-radius: 13px;
+  }
+
+  .rheostat__coil {
+    height: 42px;
+  }
+
+  .rheostat__knob {
+    width: 30px;
+    height: 78px;
+  }
+
+  .knob__halo {
+    width: 88px;
+    height: 118px;
+  }
+
+  .knob__grip {
+    width: 10px;
+    height: 44px;
+  }
+
+  .rheostat__terminal {
+    width: 11px;
+    height: 11px;
+  }
+
+  .rheostat__terminal--start {
+    left: 8px;
+  }
+
+  .rheostat__terminal--end {
+    left: calc(100% - 8px);
+  }
+
+  .rheostat__labels {
+    height: 16px;
+    margin-top: 4px;
+  }
+
+  .rheostat__label {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .rheostat__label.has-short .rheostat__label-full {
+    display: none;
+  }
+
+  .rheostat__label.has-short .rheostat__label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 400px) {
+  .rheostat {
+    --track-pad: 16px;
+  }
+
+  .rheostat__label {
+    font-size: 8.5px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .rheostat__head {
+    justify-content: flex-end;
+  }
+
+  .rheostat__title {
+    display: none;
+  }
+}
+
+/* ============================================================
+   变阻器情绪联动：高压电弧 / 低压结霜闪烁
+   ============================================================ */
+.rheostat {
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight),
+    0 0 calc(var(--glory, 0) * 60px) rgba(255, 196, 90, calc(var(--glory, 0) * 0.24)),
+    0 0 calc(var(--misery, 0) * 40px) rgba(120, 165, 255, calc(var(--misery, 0) * 0.14));
+}
+
+.rheostat__fill::after {
+  box-shadow:
+    0 0 calc(14px + var(--glory, 0) * 26px) var(--accent-strong),
+    0 0 calc(var(--glory, 0) * 40px) rgba(255, 200, 100, calc(var(--glory, 0) * 0.6));
+}
+
+.rheostat__rail {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 230, 160, calc(var(--glory, 0) * 0.22)) 20%,
+      transparent 42%,
+      rgba(255, 230, 160, calc(var(--glory, 0) * 0.28)) 64%,
+      transparent 88%
+    );
+}
+
+.knob__halo {
+  opacity: calc(0.65 + var(--glory, 0) * 0.35 - var(--misery, 0) * 0.3);
+  filter: blur(calc(8px + var(--glory, 0) * 10px));
+  animation: knob-pulse calc(3.4s - var(--glory, 0) * 1.6s) ease-in-out infinite;
+}
+
+.app.is-misery .rheostat__dot {
+  animation: dot-flicker 1.1s steps(2, end) infinite;
+}
+
+@keyframes dot-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes knob-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.94); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob__halo,
+  .app.is-misery .rheostat__dot {
+    animation: none;
+  }
+
+}

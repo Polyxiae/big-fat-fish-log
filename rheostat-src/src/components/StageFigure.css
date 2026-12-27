@@ -1,0 +1,180 @@
+.figure {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(236px, 41vh, 420px);
+  aspect-ratio: 1 / 1;
+  margin: clamp(2px, 1vh, 12px) auto clamp(2px, 0.8vh, 10px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 角色身后的主色光晕 */
+.figure__aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 134%;
+  height: 134%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow) 0%, rgba(var(--accent-rgb), 0) 70%);
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+/* 外圈刻度环：随档位转动，暗示这是一只刻度盘 */
+.figure__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  height: 118%;
+  margin: -59% 0 0 -59%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 0 87.4%, var(--ring-line) 87.4% 88.2%, transparent 88.2%),
+    repeating-conic-gradient(from 0deg, var(--ring-tick) 0deg 0.55deg, transparent 0.55deg 7.5deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 0 86%, #000 86.4% 97%, transparent 97.6%);
+  mask-image: radial-gradient(closest-side, transparent 0 86%, #000 86.4% 97%, transparent 97.6%);
+  will-change: transform;
+}
+
+/* 脚下投影，固定在原位置 */
+.figure__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  width: 48%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--figure-ground);
+  filter: blur(12px);
+}
+
+.figure__float {
+  position: absolute;
+  inset: 0;
+}
+
+/* 立绘固定在同一位置，不做位移、缩放或漂浮，只切换透明度 */
+.figure__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--figure-shadow);
+  transform: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.figure__img--idle {
+  opacity: 1;
+}
+
+/* 图一淡化直到完全消失 */
+.figure__img--out {
+  animation: figure-fade-out 180ms ease-in forwards;
+}
+
+/* 图一消失后，图二才在原位淡入出现 */
+.figure__img--in {
+  animation: figure-fade-in 200ms ease-out forwards;
+}
+
+@keyframes figure-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes figure-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .figure {
+    width: clamp(216px, 39vh, 360px);
+  }
+}
+
+/* ============================================================
+   立绘周围光环联动（立绘 .figure__img 本体保持原样）
+   ============================================================ */
+.figure__aura {
+  opacity: calc(0.72 + var(--glory, 0) * 0.28 - var(--misery, 0) * 0.28);
+  transition: opacity 0.4s ease;
+}
+
+/* 高强度时的双层旋转光轮 */
+.figure__aura::before,
+.figure__aura::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  opacity: calc(var(--glory, 0) * 0.9);
+  pointer-events: none;
+}
+
+.figure__aura::before {
+  width: 96%;
+  height: 96%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 218, 138, 0.55);
+  box-shadow:
+    0 0 32px rgba(255, 196, 90, 0.45),
+    inset 0 0 26px rgba(255, 196, 90, 0.25);
+  animation: figure-glow-spin 18s linear infinite;
+}
+
+.figure__aura::after {
+  width: 112%;
+  height: 112%;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 222, 148, 0.28) 0deg 3deg,
+    transparent 3deg 15deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent 0 84%, #000 86% 96%, transparent 98%);
+  mask-image: radial-gradient(closest-side, transparent 0 84%, #000 86% 96%, transparent 98%);
+  animation: figure-glow-spin-reverse 26s linear infinite;
+}
+
+.figure__ring {
+  box-shadow: 0 0 calc(var(--glory, 0) * 34px) rgba(255, 200, 100, calc(var(--glory, 0) * 0.45));
+  opacity: calc(0.85 + var(--glory, 0) * 0.15 - var(--misery, 0) * 0.35);
+}
+
+.figure__shadow {
+  opacity: calc(1 + var(--misery, 0) * 0.4 - var(--glory, 0) * 0.3);
+  width: calc(48% + var(--glory, 0) * 16%);
+}
+
+@keyframes figure-glow-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes figure-glow-spin-reverse {
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure__aura::before,
+  .figure__aura::after {
+    animation: none;
+  }
+}

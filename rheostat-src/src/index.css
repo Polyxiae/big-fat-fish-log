@@ -1,0 +1,603 @@
+/* ============================================================
+   主题变量：默认是深色，[data-theme='light'] 覆盖为浅色
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  --font-sans: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-num: 'Bahnschrift', 'DIN Alternate', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* —— 深色 —— */
+  --bg: #05070d;
+  --text: #eef2fc;
+  --text-strong: #f6f8ff;
+  --text-soft: rgba(233, 238, 250, 0.64);
+  --text-mute: rgba(233, 238, 250, 0.46);
+  --hint: rgba(233, 238, 250, 0.42);
+  --line: rgba(255, 255, 255, 0.08);
+  --header-line: rgba(255, 255, 255, 0.07);
+  --header-bg: linear-gradient(180deg, rgba(4, 6, 12, 0.62) 0%, rgba(4, 6, 12, 0.08) 100%);
+
+  --vignette: radial-gradient(125% 90% at 50% 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(
+      180deg,
+      rgba(4, 6, 10, 0.42) 0%,
+      rgba(4, 6, 10, 0) 24%,
+      rgba(4, 6, 10, 0) 66%,
+      rgba(4, 6, 10, 0.62) 100%
+    );
+
+  --glass-top: rgba(30, 37, 58, 0.6);
+  --glass-bottom: rgba(11, 14, 24, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 44px 90px -44px rgba(0, 0, 0, 0.95), 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+
+  --rail-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(0, 0, 0, 0.3) 100%), #080b12;
+  --rail-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --coil-line: rgba(255, 255, 255, 0.09);
+  --tick: rgba(255, 255, 255, 0.22);
+  --terminal-ring: rgba(8, 11, 18, 0.9);
+
+  --knob-body: linear-gradient(
+    180deg,
+    #f6f9ff 0%,
+    #ccd5e7 16%,
+    #8b94ac 50%,
+    #bcc5d9 82%,
+    #eef3ff 100%
+  );
+  --knob-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+  --knob-grip: repeating-linear-gradient(
+    180deg,
+    rgba(20, 24, 34, 0.6) 0 2px,
+    rgba(20, 24, 34, 0.1) 2px 6px
+  );
+
+  --seg-bg: rgba(255, 255, 255, 0.055);
+  --seg-border: rgba(255, 255, 255, 0.1);
+  --seg-highlight: rgba(255, 255, 255, 0.08);
+  --seg-text: rgba(233, 238, 250, 0.55);
+  --seg-active-bg: rgba(255, 255, 255, 0.15);
+  --seg-active-text: #ffffff;
+  --seg-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --figure-shadow: drop-shadow(0 34px 46px rgba(0, 0, 0, 0.55));
+  --figure-ground: rgba(0, 0, 0, 0.5);
+  --ring-line: rgba(255, 255, 255, 0.14);
+  --ring-tick: rgba(255, 255, 255, 0.3);
+  --fish-eye: #14213d;
+  --brand-ink: #ffffff;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eef2f8;
+  --text: #131b2c;
+  --text-strong: #0d1526;
+  --text-soft: rgba(19, 27, 44, 0.68);
+  --text-mute: rgba(19, 27, 44, 0.5);
+  --hint: rgba(19, 27, 44, 0.44);
+  --line: rgba(15, 23, 42, 0.09);
+  --header-line: rgba(15, 23, 42, 0.07);
+  --header-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+  --vignette: radial-gradient(125% 90% at 50% 0%, rgba(255, 255, 255, 0) 48%, rgba(38, 58, 96, 0.12) 100%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0) 24%,
+      rgba(255, 255, 255, 0) 68%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+
+  --glass-top: rgba(255, 255, 255, 0.76);
+  --glass-bottom: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 40px 80px -44px rgba(36, 54, 94, 0.45), 0 8px 24px -16px rgba(36, 54, 94, 0.18);
+
+  --rail-bg: linear-gradient(180deg, #eef2f8 0%, #d8dfeb 100%);
+  --rail-shadow: inset 0 2px 6px rgba(35, 52, 88, 0.22), inset 0 0 0 1px rgba(35, 52, 88, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+  --coil-line: rgba(35, 52, 88, 0.1);
+  --tick: rgba(30, 44, 74, 0.22);
+  --terminal-ring: rgba(255, 255, 255, 0.9);
+
+  --knob-body: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e6ecf6 18%,
+    #b5c1d6 52%,
+    #d5deec 82%,
+    #ffffff 100%
+  );
+  --knob-shadow: 0 12px 22px -10px rgba(30, 45, 80, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -2px 4px rgba(35, 52, 88, 0.25);
+  --knob-grip: repeating-linear-gradient(
+    180deg,
+    rgba(40, 55, 85, 0.45) 0 2px,
+    rgba(40, 55, 85, 0.08) 2px 6px
+  );
+
+  --seg-bg: rgba(255, 255, 255, 0.5);
+  --seg-border: rgba(15, 23, 42, 0.08);
+  --seg-highlight: rgba(255, 255, 255, 0.8);
+  --seg-text: rgba(19, 27, 44, 0.55);
+  --seg-active-bg: #ffffff;
+  --seg-active-text: #0d1526;
+  --seg-active-shadow: 0 2px 8px rgba(36, 54, 94, 0.18), inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --figure-shadow: drop-shadow(0 28px 38px rgba(30, 45, 80, 0.28));
+  --figure-ground: rgba(30, 45, 80, 0.2);
+  --ring-line: rgba(30, 45, 80, 0.14);
+  --ring-tick: rgba(30, 45, 80, 0.26);
+  --fish-eye: #14213d;
+  --brand-ink: #ffffff;
+}
+
+/* ============================================================
+   基础
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  /* 角色光晕和刻度环会略微探出角色框，裁掉横向溢出，避免窄屏被撑出横向滚动 */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* ============================================================
+   顶栏
+   ============================================================ */
+.header {
+  position: relative;
+  z-index: 8;
+  flex: 0 0 auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--header-line);
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand__mark {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--brand-ink);
+  background: linear-gradient(140deg, var(--accent) 0%, var(--accent-ink) 100%);
+  box-shadow: 0 8px 18px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+
+.brand__sub {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.header__controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--seg-bg);
+  border: 1px solid var(--seg-border);
+  box-shadow: inset 0 1px 0 var(--seg-highlight);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.seg button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  height: 28px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--seg-text);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.seg button:hover {
+  color: var(--text-strong);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-text);
+  box-shadow: var(--seg-active-shadow);
+}
+
+.seg button:focus-visible {
+  outline: 2px solid var(--accent-mid);
+  outline-offset: 1px;
+}
+
+.seg--icons button {
+  min-width: 32px;
+  padding: 0 8px;
+}
+
+/* ============================================================
+   主舞台
+   ============================================================ */
+.stage-area {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2.4vh, 28px) 16px clamp(14px, 3vh, 32px);
+}
+
+.hero {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-mute);
+}
+
+.hero__eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hero__name {
+  margin: 6px 0 0;
+  /* 末字也有 letter-spacing，补一段左内边距让整行视觉居中 */
+  padding-left: 0.18em;
+  font-size: clamp(32px, 5.4vh, 50px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  background: linear-gradient(100deg, var(--accent-ink) 0%, var(--accent-ink-soft) 58%, var(--accent-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 22px var(--accent-soft));
+  animation: hero-rise 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero__tagline {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.6vh, 15px);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  animation: hero-fade 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stage-hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--hint);
+}
+
+@media (pointer: coarse) {
+  .stage-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__name,
+  .hero__tagline {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   窄屏
+   ============================================================ */
+@media (max-width: 600px) {
+  /* 窄屏拆成两行：品牌 + 音乐键一行，语言 / 主题分列第二行两端，不再挤成一团 */
+  .header {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 9px;
+    padding: 10px 14px 11px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 9px;
+  }
+
+  .music {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand__name {
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+
+  .brand__sub {
+    display: none;
+  }
+
+  .header__controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 9px;
+    border-top: 1px solid var(--header-line);
+  }
+
+  .seg {
+    height: 36px;
+    padding: 3px;
+  }
+
+  .seg button {
+    height: 28px;
+    min-width: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .seg--icons button {
+    min-width: 36px;
+    padding: 0 9px;
+  }
+
+  .stage-area {
+    padding: 6px 12px 68px;
+  }
+
+  .hero__name {
+    font-size: clamp(30px, 5.2vh, 40px);
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+  }
+
+  .hero__tagline {
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand__name {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   档位情绪联动：惨 = 冷冽失焦 / 强 = 鎏金流光
+   （仅作用于文字与界面氛围，立绘本身保持原样）
+   ============================================================ */
+.app.is-misery .header {
+  border-bottom-color: rgba(150, 190, 255, calc(var(--misery, 0) * 0.22));
+  box-shadow: 0 8px 40px -24px rgba(80, 130, 220, calc(var(--misery, 0) * 0.6));
+}
+
+.app.is-glory .header {
+  border-bottom-color: rgba(255, 210, 128, calc(var(--glory, 0) * 0.34));
+  box-shadow: 0 8px 46px -22px rgba(255, 180, 70, calc(var(--glory, 0) * 0.65));
+}
+
+.hero__name {
+  position: relative;
+}
+
+.hero__name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding-left: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 250, 224, 0.95) 48%,
+    rgba(255, 214, 120, 0.9) 54%,
+    transparent 70%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.app.is-glory .hero__name::after {
+  opacity: calc(var(--glory, 0) * 0.9);
+  animation: title-shimmer 3.6s ease-in-out infinite;
+}
+
+.app.is-glory .hero__name {
+  filter: drop-shadow(0 0 calc(10px + var(--glory, 0) * 22px) rgba(255, 196, 90, calc(var(--glory, 0) * 0.75)));
+}
+
+.app.is-misery .hero__name {
+  filter: drop-shadow(0 4px 12px rgba(4, 10, 26, 0.9))
+    drop-shadow(0 0 calc(var(--misery, 0) * 14px) rgba(120, 165, 240, calc(var(--misery, 0) * 0.4)));
+  animation: hero-rise 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both,
+    title-flicker 4.4s steps(1, end) infinite 0.6s;
+}
+
+.app.is-misery .hero__tagline {
+  color: rgba(200, 216, 245, 0.72);
+  text-shadow: 0 0 14px rgba(90, 130, 210, 0.35);
+}
+
+.app.is-glory .hero__tagline {
+  color: rgba(255, 240, 206, 0.86);
+  text-shadow: 0 0 18px rgba(255, 190, 80, 0.45);
+}
+
+@keyframes title-shimmer {
+  0%, 22% { background-position: 150% 0; }
+  62%, 100% { background-position: -60% 0; }
+}
+
+@keyframes title-flicker {
+  0%, 92%, 96%, 100% { opacity: 1; }
+  93%, 95% { opacity: 0.72; }
+  94% { opacity: 0.94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app.is-glory .hero__name::after,
+  .app.is-misery .hero__name {
+    animation: none;
+  }
+}
